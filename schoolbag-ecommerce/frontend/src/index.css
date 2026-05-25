@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply font-body bg-cream text-charcoal antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-cream;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-dark;
+  }
+  
+  /* Paper texture overlay */
+  .paper-texture {
+    position: relative;
+  }
+  
+  .paper-texture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Notebook lines */
+  .notebook-lines {
+    background-image: 
+      linear-gradient(transparent 0px, transparent 39px, #FF444420 39px, #FF444420 40px),
+      linear-gradient(90deg, #4169E140 0px, #4169E140 1px, transparent 1px);
+    background-size: 100% 40px, 40px 100%;
+  }
+  
+  /* Pencil stroke divider */
+  .pencil-divider {
+    height: 3px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      #2D2D2D 10%, 
+      #2D2D2D 90%, 
+      transparent 100%
+    );
+    position: relative;
+  }
+  
+  .pencil-divider::before,
+  .pencil-divider::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FFD700;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .pencil-divider::before {
+    left: 0;
+  }
+  
+  .pencil-divider::after {
+    right: 0;
+  }
+  
+  /* Button styles */
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    @apply transform hover:scale-105 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+    box-shadow: 0 4px 0 0 #CC0000, 0 8px 16px -4px rgba(255, 68, 68, 0.4);
+  }
+  
+  .btn-primary:active {
+    @apply translate-y-1;
+    box-shadow: 0 2px 0 0 #CC0000, 0 4px 8px -4px rgba(255, 68, 68, 0.4);
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-charcoal hover:bg-secondary-dark;
+    box-shadow: 0 4px 0 0 #FFC700, 0 8px 16px -4px rgba(255, 215, 0, 0.4);
+  }
+  
+  .btn-outline {
+    @apply border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-cream;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6;
+    @apply transform transition-all duration-300;
+  }
+  
+  .card:hover {
+    @apply shadow-2xl -translate-y-1;
+  }
+  
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 border-2 border-gray-300 rounded-lg;
+    @apply focus:outline-none focus:border-primary transition-colors;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply bg-primary text-white;
+  }
+  
+  .badge-secondary {
+    @apply bg-secondary text-charcoal;
+  }
+  
+  .badge-success {
+    @apply bg-green-500 text-white;
+  }
+  
+  .badge-warning {
+    @apply bg-orange-500 text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+  }
+  
+  .rotate-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* Loading animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}

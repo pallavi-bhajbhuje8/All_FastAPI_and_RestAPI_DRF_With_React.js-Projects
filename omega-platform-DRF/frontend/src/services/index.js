@@ -1,0 +1,10 @@
+// Export all services from one place
+export { authService } from './authService'
+export { notificationService } from './notificationService'
+export { organizationService } from './organizationService'
+export { projectService } from './projectService'
+export { boardService } from './boardService'
+export { taskService } from './taskService'
+export { commentService } from './commentService'
+export { analyticsService } from './analyticsService'
+export { fileService } from './fileService'
